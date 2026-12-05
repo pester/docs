@@ -43,7 +43,7 @@ Should-BeBefore [[-Time] <string>] [[-Actual] <Object>] -Ago [-Because <string>]
 ### Expected
 
 ```powershell
-Should-BeBefore [[-Expected] <datetime>] [[-Actual] <Object>] [-Because <string>]
+Should-BeBefore [[-Expected] <Object>] [[-Actual] <Object>] [-Because <string>]
 ```
 
 ## DESCRIPTION
@@ -155,7 +155,7 @@ HelpMessage: ''
 The expected [datetime] value.
 
 ```yaml
-Type: System.DateTime
+Type: System.Object
 DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
@@ -272,4 +272,4 @@ See https://pester.dev/docs/assertions/soft-assertions for more about soft asser
 
 ## VERSION
 
-*This page was generated using comment-based help in [Pester 6.1.0](https://github.com/pester/pester).*
+*This page was generated using comment-based help in [Pester 6.3.0](https://github.com/pester/pester).*

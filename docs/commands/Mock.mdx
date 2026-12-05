@@ -26,7 +26,7 @@ implementation.
 ```powershell
 Mock [[-CommandName] <string>] [[-MockWith] <scriptblock>] [[-ParameterFilter] <scriptblock>]
  [[-ModuleName] <string>] [[-RemoveParameterType] <string[]>]
- [[-RemoveParameterValidation] <string[]>] [-Verifiable]
+ [[-RemoveParameterValidation] <string[]>] [-Verifiable] [-Aggregate]
 ```
 
 ## DESCRIPTION
@@ -215,7 +215,56 @@ then invoke it inside the MockWith script block using the call operator (&).
 Forward the caller's arguments with @PesterBoundParameters, a hashtable of
 the parameters that were bound on the mocked command.
 
+### EXAMPLE 11
+
+```powershell
+# Save-State collects the pipeline and writes once from its end block.
+Mock Save-State { "saved $(@($input).Count) items" } -Aggregate
+
+1..3 | Save-State | Should -Be "saved 3 items"
+Should -Invoke Save-State -Times 1 -Exactly
+```
+
+Without -Aggregate the mock would run once per piped item and return three objects.
+With
+-Aggregate the whole pipeline is collected and MockWith runs once, matching how a command
+with an aggregating end block behaves, and Should -Invoke counts one call for the
+whole pipeline.
+
 ## PARAMETERS
+
+### -Aggregate
+
+Makes the mock aggregate the whole pipeline and run MockWith once from the end
+block, instead of once per piped item.
+Use it when the mocked command collects
+pipeline input and produces its result once (a command with a process block that
+accumulates and an end block that returns).
+Inside MockWith the collected input is
+available as $input, and MockWith may define its own begin/process/end blocks.
+Should -Invoke then counts one call per pipeline, and the parameter filter sees the
+whole collected input bound to the pipeline parameter.
+
+All mocks for a single command must be the same type.
+You cannot mix an -Aggregate mock and
+a per-call mock for the same command in the same scope.
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: False
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
 
 ### -CommandName
 
@@ -416,4 +465,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## VERSION
 
-*This page was generated using comment-based help in [Pester 6.1.0](https://github.com/pester/pester).*
+*This page was generated using comment-based help in [Pester 6.3.0](https://github.com/pester/pester).*
