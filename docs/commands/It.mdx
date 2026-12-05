@@ -33,7 +33,7 @@ It [-Name] <string> [[-Test] <scriptblock>] [-ForEach <Object[]>] [-Tag <string[
 
 ```powershell
 It [-Name] <string> [[-Test] <scriptblock>] [-ForEach <Object[]>] [-Tag <string[]>] [-Skip]
- [-AllowNullOrEmptyForEach]
+ [-AllowNullOrEmptyForEach] [-Because <string>]
 ```
 
 ## DESCRIPTION
@@ -133,6 +133,28 @@ SupportsWildcards: false
 Aliases: []
 ParameterSets:
 - Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -Because
+
+Use it with -Skip to say why this test is not running.
+The reason is recorded on the result as .Reason and written to the test result file, so a skipped test explains itself instead of just being skipped.
+
+```yaml
+Type: System.String
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: Skip
   Position: Named
   IsRequired: false
   ValueFromPipeline: false
@@ -284,4 +306,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## VERSION
 
-*This page was generated using comment-based help in [Pester 6.1.0](https://github.com/pester/pester).*
+*This page was generated using comment-based help in [Pester 6.3.0](https://github.com/pester/pester).*

@@ -23,7 +23,7 @@ Creates a logical group of tests.
 ## SYNTAX
 
 ```powershell
-Describe [-Name] <string> [[-Fixture] <scriptblock>] [-Tag <string[]>] [-Skip]
+Describe [-Name] <string> [[-Fixture] <scriptblock>] [-Tag <string[]>] [-Skip] [-Because <string>]
  [-AllowNullOrEmptyForEach] [-ForEach <Object>]
 ```
 
@@ -82,6 +82,28 @@ This might be excepted in certain scenarios like using external data.
 ```yaml
 Type: System.Management.Automation.SwitchParameter
 DefaultValue: False
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -Because
+
+Use it with -Skip to say why this block is not running.
+The reason is applied to every test inside it, recorded on each result as .Reason and written to the test result file.
+
+```yaml
+Type: System.String
+DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
 ParameterSets:
@@ -241,4 +263,4 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## VERSION
 
-*This page was generated using comment-based help in [Pester 6.1.0](https://github.com/pester/pester).*
+*This page was generated using comment-based help in [Pester 6.3.0](https://github.com/pester/pester).*

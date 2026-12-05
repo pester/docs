@@ -31,6 +31,11 @@ Should-All [-FilterScript] <scriptblock> [[-Actual] <Object>] [-Because <string>
 This assertion runs the filter script against every item in the collection.
 Nested Should-* failures are treated as filter failures and included in the reported reasons.
 
+An item passes when the filter returns a value that is true, or returns nothing at all and does not throw, which is what a filter that asserts on the item itself does.
+A lone value that is false fails the item whatever its type, so `{ 0 }` and `{ '' }` fail; `$null` passes, because PowerShell does not distinguish it from no output at all.
+A filter that returns several values is judged on the first one only when that is the boolean `$false`, so output from something the filter called does not decide the item.
+An empty filter is rejected, because it says nothing about any item and every item would pass it.
+
 ## EXAMPLES
 
 ### EXAMPLE 1
@@ -145,4 +150,4 @@ See https://pester.dev/docs/assertions/soft-assertions for more about soft asser
 
 ## VERSION
 
-*This page was generated using comment-based help in [Pester 6.1.0](https://github.com/pester/pester).*
+*This page was generated using comment-based help in [Pester 6.3.0](https://github.com/pester/pester).*
